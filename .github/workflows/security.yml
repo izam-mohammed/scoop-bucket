@@ -1,0 +1,21 @@
+# The shared security scan, run by hand (Actions tab, Security, Run workflow).
+# A release runs the same scan by itself, see release.yml.
+name: Security
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  scan:
+    permissions:
+      contents: read
+    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@f70db1b99c495ebe9c560b0ce34bde1a385f38fb # main
+    with:
+      # manifests only; shell is the closest pack in the gate
+      ecosystem: shell
+      # Nothing to set: a private repo of izam-mohammed runs on the laptop, any
+      # other on GitHub's own runner. A public one never uses the laptop, since
+      # a pull request there could run code on it.
+      runs-on: ${{ github.event.repository.private && github.repository_owner == 'izam-mohammed' && '["self-hosted","linux","izam-linux"]' || '"ubuntu-latest"' }}

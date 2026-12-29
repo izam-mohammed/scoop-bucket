@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-This bucket has no releases. Only the latest commit on `main` gets fixes, so
+Only the latest commit on `main` gets fixes, so
 run `scoop update` before reporting.
 
 ## Reporting a vulnerability
@@ -30,8 +30,8 @@ would rather not be named).
 ## Scope
 
 In scope: the manifests in this repository (for example `claim.json`: a wrong
-URL, a wrong or missing hash, an unsafe install step) and the `check`
-workflow in `.github/workflows/check.yml`.
+URL, a wrong or missing hash, an unsafe install step) and the workflows in
+`.github/workflows/`.
 
 A problem in a program the bucket installs belongs to that program's own
 repository (for `claim`, [claim-your-code](https://github.com/izam-mohammed/claim-your-code)).
